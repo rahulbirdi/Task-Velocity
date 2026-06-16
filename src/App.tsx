@@ -11,6 +11,7 @@ import KanbanBoard from './components/KanbanBoard';
 import DashboardOverview from './components/DashboardOverview';
 import LandingPage from './components/LandingPage';
 import AuthScreen from './components/AuthScreen';
+import SignUpScreen from './components/SignUpScreen';
 import TaskModal from './components/TaskModal';
 import CreateTaskModal from './components/CreateTaskModal';
 import { 
@@ -47,6 +48,7 @@ export default function App() {
   const [showCreateTask, setShowCreateTask] = useState(false);
   const [showCreateBoard, setShowCreateBoard] = useState(false);
   const [showAuthScreen, setShowAuthScreen] = useState(false);
+  const [showSignUpScreen, setShowSignUpScreen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
 
   // New Board inputs
@@ -377,11 +379,31 @@ export default function App() {
   // --- SCREEN RENDERS MANAGER ---
   if (currentScreen === 'landing') {
     return (
-      <LandingPage 
-        onGoToDashboard={() => handleNavigate('dashboard')}
-        onAuthScreenClick={() => setShowAuthScreen(true)}
-        user={currentUser}
-      />
+      <>
+        <LandingPage 
+          onGoToDashboard={() => handleNavigate('dashboard')}
+          onAuthScreenClick={() => setShowAuthScreen(true)}
+          user={currentUser}
+        />
+        {showAuthScreen && (
+          <div className="fixed inset-0 z-50 overflow-y-auto">
+            <AuthScreen
+              onLoginSuccess={handleLoginSuccess}
+              onCancel={() => setShowAuthScreen(false)}
+              onSwitchToSignUp={() => { setShowAuthScreen(false); setShowSignUpScreen(true); }}
+            />
+          </div>
+        )}
+        {showSignUpScreen && (
+          <div className="fixed inset-0 z-50 overflow-y-auto">
+            <SignUpScreen
+              onRegisterSuccess={handleLoginSuccess}
+              onCancel={() => setShowSignUpScreen(false)}
+              onSwitchToSignIn={() => { setShowSignUpScreen(false); setShowAuthScreen(true); }}
+            />
+          </div>
+        )}
+      </>
     );
   }
 

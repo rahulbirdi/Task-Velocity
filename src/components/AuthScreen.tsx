@@ -9,14 +9,12 @@ import { User, ShieldCheck, Mail, Lock, UserPlus, KeyRound } from 'lucide-react'
 interface AuthScreenProps {
   onLoginSuccess: (user: any, token: string) => void;
   onCancel: () => void;
+  onSwitchToSignUp?: () => void;
 }
 
-export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps) {
-  const [isRegister, setIsRegister] = useState(false);
+export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp }: AuthScreenProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
-  const [role, setRole] = useState('Product Engineer');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -25,20 +23,17 @@ export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps
     setError('');
     setLoading(true);
 
-    if (!email || !password || (isRegister && !name)) {
+    if (!email || !password) {
       setError('Please fill in all required fields.');
       setLoading(false);
       return;
     }
 
-    const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
-    const bodyObj = isRegister ? { name, email, password, role } : { email, password };
-
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(bodyObj),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
@@ -96,19 +91,20 @@ export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h2 className="text-3xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
-            {isRegister ? 'Create profile' : 'Sign in to TaskVelocity'}
+            Sign in to TaskVelocity
           </h2>
           <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 font-sans">
-            {isRegister ? 'Already registered? ' : 'Or '}
-            <button
-              onClick={() => {
-                setIsRegister(!isRegister);
-                setError('');
-              }}
-              className="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline transition-all"
-            >
-              {isRegister ? 'Sign in to existing account' : 'register a corporate profile'}
-            </button>
+            Don't have an account?{' '}
+            {onSwitchToSignUp ? (
+              <button
+                onClick={onSwitchToSignUp}
+                className="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline transition-all cursor-pointer"
+              >
+                Create one now
+              </button>
+            ) : (
+              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Contact admin</span>
+            )}
           </p>
         </div>
 
@@ -120,27 +116,6 @@ export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           <div className="rounded-xl space-y-4">
-            {isRegister && (
-              <div>
-                <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
-                  Full Name
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400 dark:text-zinc-500">
-                    <User className="h-4 w-4" />
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-800 dark:text-zinc-100 font-sans text-sm focus:outline-none focus:border-indigo-550 transition-colors"
-                    placeholder="e.g. Alex Rivera"
-                  />
-                </div>
-              </div>
-            )}
-
             <div>
               <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
                 Email Address
@@ -179,25 +154,6 @@ export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps
               </div>
             </div>
 
-            {isRegister && (
-              <div>
-                <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
-                  Designated Role
-                </label>
-                <div className="relative">
-                  <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400 dark:text-zinc-500">
-                    <UserPlus className="h-4 w-4" />
-                  </span>
-                  <input
-                    type="text"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-800 dark:text-zinc-100 font-sans text-sm focus:outline-none focus:border-indigo-550 transition-colors"
-                    placeholder="e.g. Lead Dev / Product Designer"
-                  />
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="space-y-3">
@@ -207,7 +163,7 @@ export default function AuthScreen({ onLoginSuccess, onCancel }: AuthScreenProps
               className="w-full flex justify-center items-center gap-2 py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition-all focus:outline-none active:scale-98 disabled:opacity-50"
             >
               <KeyRound className="h-4 w-4" />
-              {loading ? 'Authenticating...' : isRegister ? 'Register & Generate JWT Token' : 'Authenticate via JWT Secure'}
+              {loading ? 'Authenticating...' : 'Authenticate via JWT Secure'}
             </button>
 
             <div className="relative my-4 flex items-center justify-center">

@@ -52,18 +52,6 @@ export default function DashboardOverview({
 
   return (
     <div className="flex-1 overflow-y-auto bg-zinc-50 dark:bg-zinc-950 p-6 space-y-8 select-none">
-      {/* Header Info Panel */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6">
-        <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Workspace Overview</p>
-          <h2 className="text-xl md:text-2xl font-bold text-zinc-800 dark:text-zinc-100">Monitor project velocity across {boards.length} active boards</h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Engineering team performance is currently tracking <span className="text-indigo-600 dark:text-indigo-400 font-bold">12% above</span> quarterly key metrics. All system indices are fully responsive.
-          </p>
-        </div>
-
-
-      </div>
 
       {/* Grid of Board Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

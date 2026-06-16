@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import React from 'react';
 import { motion } from 'motion/react';
 import { 
   Bolt, 
@@ -24,42 +25,83 @@ interface LandingPageProps {
 }
 
 export default function LandingPage({ onGoToDashboard, onAuthScreenClick, user }: LandingPageProps) {
+  const [activeSection, setActiveSection] = React.useState<'home' | 'features'>('home');
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const homeEl = document.getElementById('home');
+      const featuresEl = document.getElementById('features');
+      if (!homeEl || !featuresEl) return;
+
+      const scrollPos = window.scrollY + 100;
+      if (scrollPos >= featuresEl.offsetTop) {
+        setActiveSection('features');
+      } else {
+        setActiveSection('home');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <div className="bg-zinc-50 dark:bg-zinc-950 text-zinc-650 dark:text-zinc-100 font-sans overflow-x-hidden min-h-screen flex flex-col">
       
       {/* Top Header navbar */}
-      <header className="w-full h-16 flex items-center bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 flex justify-between px-6 md:px-12 fixed top-0 z-50 backdrop-blur-md bg-opacity-95">
+      <header className="w-full h-20 flex items-center bg-zinc-50/95 dark:bg-zinc-950/95 border-b border-zinc-200 dark:border-zinc-800/80 flex justify-between px-8 md:px-16 fixed top-0 z-50 backdrop-blur-md">
         <div className="flex items-center gap-8">
-          <span className="text-2xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
-            <Bolt className="h-6 w-6 text-indigo-600 fill-indigo-600 dark:text-indigo-400 dark:fill-indigo-450" />
+          <span className="text-3xl font-extrabold tracking-tight text-indigo-650 dark:text-indigo-400 flex items-center gap-3">
+            <Bolt className="h-7 w-7 text-indigo-600 fill-indigo-600 dark:text-indigo-400 dark:fill-indigo-400 animate-pulse" />
             TaskVelocity
           </span>
         </div>
-        <nav className="hidden md:flex gap-6 text-xs font-semibold text-zinc-500 dark:text-zinc-400 font-sans uppercase tracking-wider absolute left-1/2 -translate-x-1/2">
-          <a className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 active border-b-2 border-indigo-600 dark:border-indigo-400 pb-1" href="#home">Home</a>
-          <a className="hover:text-zinc-800 dark:hover:text-zinc-100" href="#features">Features</a>
+        <nav className="hidden md:flex gap-8 text-sm font-bold font-sans uppercase tracking-widest absolute left-1/2 -translate-x-1/2">
+          <a 
+            onClick={() => setActiveSection('home')}
+            className={`pb-1.5 transition-all cursor-pointer ${
+              activeSection === 'home' 
+                ? 'text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400' 
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100'
+            }`} 
+            href="#home"
+          >
+            Home
+          </a>
+          <a 
+            onClick={() => setActiveSection('features')}
+            className={`pb-1.5 transition-all cursor-pointer ${
+              activeSection === 'features' 
+                ? 'text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400' 
+                : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100'
+            }`} 
+            href="#features"
+          >
+            Features
+          </a>
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-5">
           <button
-            onClick={onAuthScreenClick}
-            className="px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-405 hover:bg-indigo-500/20 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer"
+            onClick={user ? onGoToDashboard : onAuthScreenClick}
+            className="px-5 py-2.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-650 dark:text-indigo-400 hover:bg-indigo-500/20 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer"
           >
             Launch System
           </button>
           {user ? (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-zinc-600 dark:text-zinc-405 font-medium">{user.name}</span>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-zinc-705 dark:text-zinc-300 font-semibold">{user.name}</span>
               <img
                 src={user.avatarUrl}
                 referrerPolicy="no-referrer"
                 alt={user.id}
-                className="h-8 w-8 rounded-full border border-indigo-500/25 object-cover"
+                className="h-9 w-9 rounded-full border-2 border-indigo-500/30 object-cover cursor-pointer"
+                onClick={onGoToDashboard}
               />
             </div>
           ) : (
             <button
               onClick={onAuthScreenClick}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold font-sans transition-all active:scale-95 duration-100 cursor-pointer"
+              className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold font-sans transition-all active:scale-95 duration-100 cursor-pointer"
             >
               Sign In
             </button>
@@ -108,10 +150,10 @@ export default function LandingPage({ onGoToDashboard, onAuthScreenClick, user }
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
           >
             <button
-              onClick={onAuthScreenClick}
+              onClick={user ? onGoToDashboard : onAuthScreenClick}
               className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-bold shadow-lg shadow-indigo-600/15 transition-all duration-200 flex items-center justify-center gap-2 active:scale-95 group cursor-pointer"
             >
-              Sign In to Dashboard
+              {user ? 'Go to Dashboard' : 'Sign In to Dashboard'}
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1.5 transition-transform" />
             </button>
           </motion.div>
@@ -217,10 +259,10 @@ export default function LandingPage({ onGoToDashboard, onAuthScreenClick, user }
             Register your profile to authenticate under a secure corporate JWT token. Access our dashboard templates to track your deliverables quickly.
           </p>
           <button
-            onClick={onAuthScreenClick}
+            onClick={user ? onGoToDashboard : onAuthScreenClick}
             className="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 duration-100 cursor-pointer inline-flex items-center gap-2"
           >
-            Launch Free Workspace
+            {user ? 'Go to Workspace' : 'Launch Free Workspace'}
           </button>
         </div>
       </section>
