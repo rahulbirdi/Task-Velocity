@@ -1,0 +1,6 @@
+{
+  "name": "TaskVelocity",
+  "description": "A precision-guided productivity system for high-velocity teams featuring agile Kanban boards, interactive analytics dashboards, and secure user authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

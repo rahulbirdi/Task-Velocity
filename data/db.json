@@ -1,0 +1,328 @@
+{
+  "users": [
+    {
+      "id": "user_alex",
+      "name": "RAHUL",
+      "email": "rahulbirdi75@gmail.com",
+      "passwordHash": "sha256:123456:dummyhash",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+      "role": "Lead Dev"
+    },
+    {
+      "id": "user_sara",
+      "name": "Rohit",
+      "email": "[EMAIL_ADDRESS]",
+      "passwordHash": "sha256:123456:dummyhash",
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+      "role": "Senior Product Designer"
+    },
+    {
+      "id": "user_marcus",
+      "name": "Rishi",
+      "email": "[EMAIL_ADDRESS]",
+      "passwordHash": "sha256:123456:dummyhash",
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+      "role": "Backend Architect"
+    }
+  ],
+  "boards": [
+    {
+      "id": "board_roadmap",
+      "name": "Product Roadmap",
+      "description": "Main features and releases planned for Q3 and Q4",
+      "status": "Active",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_marketing",
+      "name": "Marketing Campaign",
+      "description": "Q3 Product launch promotions and newsletters",
+      "status": "Planning",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_sprint",
+      "name": "Design Sprint",
+      "description": "Rapid wireframing of dynamic widgets and charts",
+      "status": "Urgent",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_portal",
+      "name": "Client Portal Refresh",
+      "description": "Redesigning portal dashboards and authentication flows",
+      "status": "Active",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_mobile",
+      "name": "Mobile App v2.0",
+      "description": "Rebuilding native companion panels",
+      "status": "Active",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_security",
+      "name": "Security Audit Q3",
+      "description": "Full coverage test run and auth verification",
+      "status": "Urgent",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_legacy",
+      "name": "Legacy Integration",
+      "description": "Decommissioning historic sub-instances",
+      "status": "Archived",
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "board_mqgcr0gm",
+      "name": "Auth",
+      "description": "before the auth",
+      "status": "Urgent",
+      "createdAt": "2026-06-16T08:00:25.366Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_1",
+      "boardId": "board_roadmap",
+      "title": "Build UI for onboarding flow",
+      "description": "Develop the front-end components for the new user onboarding flow. This includes the splash screen, identity verification steps, and the final welcome dashboard. Ensure the design is responsive and adheres to the new Design System tokens.",
+      "status": "TODO",
+      "priority": "MEDIUM",
+      "assignee": {
+        "id": "user_alex",
+        "name": "Alex Rivera",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+        "role": "Lead Dev"
+      },
+      "subtasks": [
+        {
+          "id": "sub_11",
+          "title": "Implement mobile-first responsive grid",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_12",
+          "title": "Style verification form inputs",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_13",
+          "title": "Animate splash screen transition",
+          "isCompleted": false
+        },
+        {
+          "id": "sub_14",
+          "title": "Connect welcome screen to dashboard state",
+          "isCompleted": false
+        }
+      ],
+      "createdAt": "2026-06-16T07:21:58.843Z"
+    },
+    {
+      "id": "task_5",
+      "boardId": "board_roadmap",
+      "title": "API Integration for Dashboard",
+      "description": "Connect internal REST endpoints to our statistics dashboards for seamless, fast local delivery.",
+      "status": "DOING",
+      "priority": "MEDIUM",
+      "assignee": {
+        "id": "user_marcus",
+        "name": "Marcus Brody",
+        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        "role": "Backend Architect"
+      },
+      "subtasks": [
+        {
+          "id": "sub_51",
+          "title": "Build express endpoints",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_52",
+          "title": "Design SQLite tables/DB structure",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_53",
+          "title": "Setup token based routes validation",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_54",
+          "title": "Verify fast local state caching",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_55",
+          "title": "Map dashboard cards state",
+          "isCompleted": false
+        },
+        {
+          "id": "sub_56",
+          "title": "Add dynamic barchart endpoint",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_57",
+          "title": "Simulate push notification triggers",
+          "isCompleted": false
+        },
+        {
+          "id": "sub_58",
+          "title": "Write automated test suites",
+          "isCompleted": false
+        }
+      ],
+      "createdAt": "2026-06-16T07:21:58.844Z"
+    },
+    {
+      "id": "task_6",
+      "boardId": "board_roadmap",
+      "title": "Initial server setup",
+      "description": "Deploy clean Docker builds and establish reliable, scalable container infrastructure.",
+      "status": "DONE",
+      "priority": "MEDIUM",
+      "subtasks": [
+        {
+          "id": "sub_61",
+          "title": "Configure server port",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_62",
+          "title": "Deploy to Cloud Run",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_63",
+          "title": "Setup continuous delivery line",
+          "isCompleted": true
+        }
+      ],
+      "createdAt": "2026-06-16T07:21:58.844Z"
+    },
+    {
+      "id": "task_mqgcs1cn",
+      "boardId": "board_mqgcr0gm",
+      "title": "creating file for auth",
+      "description": "ndsckdcv",
+      "status": "TODO",
+      "priority": "LOW",
+      "assignee": {
+        "id": "user_alex",
+        "name": "Alex Rivera",
+        "email": "rahulbirdi75@gmail.com",
+        "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+        "role": "Lead Dev"
+      },
+      "subtasks": [
+        {
+          "id": "sub_c9a52fj",
+          "title": "signin",
+          "isCompleted": true
+        },
+        {
+          "id": "sub_vgr8pra",
+          "title": "signup",
+          "isCompleted": false
+        }
+      ],
+      "createdAt": "2026-06-16T08:01:13.175Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "id": "act_mqgct4r4",
+      "boardId": "board_mqgcr0gm",
+      "userId": "user_alex",
+      "userName": "Alex Rivera",
+      "action": "Moved \"creating file for auth\" from DOING to TODO",
+      "timestamp": "2026-06-16T08:02:04.240Z"
+    },
+    {
+      "id": "act_mqgcs1cn",
+      "boardId": "board_mqgcr0gm",
+      "userId": "user_alex",
+      "userName": "Alex Rivera",
+      "action": "Added task \"creating file for auth\" to column DOING",
+      "timestamp": "2026-06-16T08:01:13.175Z"
+    },
+    {
+      "id": "act_mqgcr0gm",
+      "boardId": "board_mqgcr0gm",
+      "userId": "system",
+      "userName": "TaskVelocity Engine",
+      "action": "Created Board \"Auth\"",
+      "timestamp": "2026-06-16T08:00:25.366Z"
+    },
+    {
+      "id": "act_mqgcbcdl",
+      "boardId": "board_roadmap",
+      "userId": "system",
+      "userName": "TaskVelocity System",
+      "action": "Deleted Task \"Design system documentation\"",
+      "timestamp": "2026-06-16T07:48:14.313Z"
+    },
+    {
+      "id": "act_1",
+      "boardId": "board_roadmap",
+      "userId": "user_alex",
+      "userName": "Alex Rivera",
+      "action": "Created task \"Build UI for onboarding flow\"",
+      "timestamp": "2026-06-16T05:21:58.844Z"
+    },
+    {
+      "id": "act_2",
+      "boardId": "board_roadmap",
+      "userId": "user_alex",
+      "userName": "Alex Rivera",
+      "action": "Completed subtask \"Style verification form\"",
+      "timestamp": "2026-06-16T06:21:58.844Z"
+    },
+    {
+      "id": "act_3",
+      "boardId": "board_roadmap",
+      "userId": "user_sara",
+      "userName": "Sara Chen",
+      "action": "Moved task \"Design system documentation\" to DOING",
+      "timestamp": "2026-06-16T07:21:58.844Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "not_mqgct4r4",
+      "title": "Task Status Shift",
+      "message": "\"creating file for auth\" has transitioned to TODO",
+      "type": "info",
+      "timestamp": "2026-06-16T08:02:04.240Z",
+      "read": false
+    },
+    {
+      "id": "not_mqgcs1cn",
+      "title": "Task Dispatched",
+      "message": "\"creating file for auth\" has been added to column DOING.",
+      "type": "info",
+      "timestamp": "2026-06-16T08:01:13.175Z",
+      "read": false
+    },
+    {
+      "id": "not_mqgcr0gm",
+      "title": "New Workspace Added",
+      "message": "Board \"Auth\" is now ready for task mappings.",
+      "type": "info",
+      "timestamp": "2026-06-16T08:00:25.367Z",
+      "read": false
+    },
+    {
+      "id": "not_mqgcbcdn",
+      "title": "Task Decommissioned",
+      "message": "\"Design system documentation\" was removed successfully.",
+      "type": "warning",
+      "timestamp": "2026-06-16T07:48:14.315Z",
+      "read": false
+    }
+  ]
+}
