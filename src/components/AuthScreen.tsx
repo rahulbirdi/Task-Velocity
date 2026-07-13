@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { User, ShieldCheck, Mail, Lock, UserPlus, KeyRound } from 'lucide-react';
+import { ShieldCheck, Mail, Lock, KeyRound, Sparkles } from 'lucide-react';
 
 interface AuthScreenProps {
   onLoginSuccess: (user: any, token: string) => void;
@@ -54,7 +54,6 @@ export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp 
     setError('');
     setLoading(true);
     try {
-      // Simulate real OAuth profile fetching from Google
       const mockGoogleProfile = {
         name: 'Alex Rivera',
         email: 'rahulbirdi75@gmail.com',
@@ -82,46 +81,51 @@ export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp 
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="kinetic-gradient absolute inset-0 -z-5"></div>
+    <div className="min-h-screen bg-[#07070e] text-zinc-100 font-sans flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden select-none noise-overlay">
+      {/* Ambient floating orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden -z-5">
+        <div className="absolute top-[10%] left-[15%] w-[400px] h-[400px] rounded-full bg-indigo-600/[0.05] blur-[100px] animate-float-slow" />
+        <div className="absolute bottom-[10%] right-[15%] w-[400px] h-[400px] rounded-full bg-violet-600/[0.04] blur-[100px] animate-float-medium" />
+      </div>
 
-      <div className="max-w-md w-full space-y-8 bg-white dark:bg-zinc-900 p-8 rounded-3xl relative z-10 border border-zinc-200 dark:border-zinc-800 shadow-2xl">
-        <div className="text-center">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-4 border border-indigo-550/20">
+      <div className="max-w-md w-full space-y-8 bg-white/[0.02] backdrop-blur-xl p-8 rounded-3xl relative z-10 border border-white/[0.08] shadow-2xl">
+        <div className="text-center space-y-3">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 mb-2 border border-indigo-500/20 shadow-lg shadow-indigo-500/10">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-800 dark:text-zinc-100">
+          <h2 className="text-3xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-violet-400 to-cyan-400">
             Sign in to TaskVelocity
           </h2>
-          <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400 font-sans">
+          <p className="text-xs text-zinc-400 font-medium">
             Don't have an account?{' '}
             {onSwitchToSignUp ? (
               <button
+                type="button"
                 onClick={onSwitchToSignUp}
-                className="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 hover:underline transition-all cursor-pointer"
+                className="font-bold text-indigo-400 hover:text-indigo-300 hover:underline transition-all cursor-pointer"
               >
                 Create one now
               </button>
             ) : (
-              <span className="font-semibold text-indigo-600 dark:text-indigo-400">Contact admin</span>
+              <span className="font-bold text-indigo-400">Contact admin</span>
             )}
           </p>
         </div>
 
         {error && (
-          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-500 p-3 rounded-xl text-xs font-mono">
+          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-3.5 rounded-xl text-xs font-mono">
             {error}
           </div>
         )}
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-xl space-y-4">
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
+              <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5 font-mono">
                 Email Address
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400 dark:text-zinc-500">
+                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-500">
                   <Mail className="h-4 w-4" />
                 </span>
                 <input
@@ -129,18 +133,18 @@ export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp 
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-800 dark:text-zinc-100 font-sans text-sm focus:outline-none focus:border-indigo-550 transition-colors"
+                  className="w-full pl-11 pr-4 py-3 bg-black/40 border border-white/[0.08] focus:border-indigo-500/50 rounded-xl text-zinc-100 placeholder:text-zinc-600 focus:outline-none transition-colors duration-200 text-sm font-sans"
                   placeholder="name@taskvelocity.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1">
+              <label className="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5 font-mono">
                 Password
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-zinc-400 dark:text-zinc-500">
+                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-zinc-500">
                   <Lock className="h-4 w-4" />
                 </span>
                 <input
@@ -148,39 +152,37 @@ export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp 
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-800 dark:text-zinc-100 font-sans text-sm focus:outline-none focus:border-indigo-550 transition-colors"
+                  className="w-full pl-11 pr-4 py-3 bg-black/40 border border-white/[0.08] focus:border-indigo-500/50 rounded-xl text-zinc-100 placeholder:text-zinc-600 focus:outline-none transition-colors duration-200 text-sm font-sans"
                   placeholder="••••••••••••"
                 />
               </div>
             </div>
-
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-3 pt-2">
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center items-center gap-2 py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition-all focus:outline-none active:scale-98 disabled:opacity-50"
+              className="w-full flex justify-center items-center gap-2 py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-150 active:scale-95 disabled:opacity-50 cursor-pointer shadow-lg shadow-indigo-600/25 btn-glow"
             >
               <KeyRound className="h-4 w-4" />
-              {loading ? 'Authenticating...' : 'Authenticate via JWT Secure'}
+              {loading ? 'Authenticating...' : 'Authenticate'}
             </button>
 
             <div className="relative my-4 flex items-center justify-center">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-zinc-200 dark:border-zinc-800"></div>
+                <div className="w-full border-t border-white/[0.08]"></div>
               </div>
-              <span className="relative px-3 bg-white dark:bg-zinc-900 text-[10px] text-zinc-400 dark:text-zinc-500 select-none uppercase tracking-wider">
-                OR SIGN IN WITH
+              <span className="relative px-3 bg-[#0c0c18] text-[9px] text-zinc-500 font-bold select-none uppercase tracking-widest font-mono">
+                OR
               </span>
             </div>
 
-            {/* Google Fast Sign-In satisfying "login via google can also added" */}
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="w-full flex justify-center items-center gap-2 py-3 bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-750 border border-zinc-300 dark:border-zinc-700 text-zinc-850 dark:text-zinc-100 rounded-xl font-semibold text-sm transition-all focus:outline-none active:scale-98 cursor-pointer"
+              className="w-full flex justify-center items-center gap-2 py-3 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-zinc-200 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-150 active:scale-95 cursor-pointer"
             >
               <svg className="h-4 w-4 mr-1" viewBox="0 0 24 24" fill="none">
                 <path
@@ -206,7 +208,7 @@ export default function AuthScreen({ onLoginSuccess, onCancel, onSwitchToSignUp 
             <button
               type="button"
               onClick={onCancel}
-              className="w-full py-2.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:underline transition-colors cursor-pointer block text-center"
+              className="w-full py-2.5 text-xs text-zinc-500 hover:text-zinc-300 hover:underline transition-colors duration-150 cursor-pointer block text-center"
             >
               Continue without authentication
             </button>

@@ -199,6 +199,7 @@ export default function App() {
     setToken(null);
     localStorage.removeItem('taskvelocity_token');
     localStorage.removeItem('taskvelocity_user');
+    setCurrentScreen('landing');
     
     setNotifications(prev => [
       {

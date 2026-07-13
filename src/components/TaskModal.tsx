@@ -8,12 +8,12 @@ import { Task, TaskStatus, TaskPriority, User } from '../types';
 import { 
   X, 
   Trash2, 
-  Edit3, 
   CheckSquare, 
-  Users, 
-  MessageSquare,
-  Sparkles,
-  Award
+  Check,
+  Clock,
+  Tag,
+  User as UserIcon,
+  Sparkles
 } from 'lucide-react';
 
 interface TaskModalProps {
@@ -25,7 +25,6 @@ interface TaskModalProps {
 }
 
 export default function TaskModal({ task, onClose, onUpdateTask, onDeleteTask, user }: TaskModalProps) {
-  // Only allow assignment to the current logged-in user
   const candidateAssignees: User[] = user ? [user] : [];
 
   const handleStatusChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -49,53 +48,73 @@ export default function TaskModal({ task, onClose, onUpdateTask, onDeleteTask, u
     onUpdateTask({ ...task, subtasks: updatedSubtasks });
   };
 
-  // Calculate percentage
   const totalSubs = task.subtasks ? task.subtasks.length : 0;
   const completedSubs = task.subtasks ? task.subtasks.filter(s => s.isCompleted).length : 0;
   const percentage = totalSubs > 0 ? Math.round((completedSubs / totalSubs) * 100) : 0;
 
+  // Priority styles
+  let priorityBadge = 'bg-zinc-800/50 text-zinc-400 border-zinc-700/50';
+  if (task.priority === 'HIGH') priorityBadge = 'bg-rose-500/10 text-rose-400 border-rose-500/15';
+  else if (task.priority === 'MEDIUM') priorityBadge = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/15';
+  else if (task.priority === 'LOW') priorityBadge = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/15';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/40 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md backdrop-enter" onClick={onClose}>
       <div 
-        className="w-full max-w-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 relative gap-4 overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-xl bg-[#0e0e1a] border border-white/[0.06] rounded-2xl p-0 relative overflow-hidden shadow-2xl shadow-black/50 modal-enter"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header matching image 2 */}
-        <div className="flex items-start justify-between border-b border-zinc-100 dark:border-zinc-800/85 pb-4 mb-4">
-          <h3 className="text-sm font-bold text-zinc-850 dark:text-zinc-100 flex items-center gap-2">
-            <CheckSquare className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-            {task.title}
-          </h3>
+        {/* Ambient glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-20 bg-indigo-500/[0.06] blur-[60px] rounded-full pointer-events-none" />
+
+        {/* Header */}
+        <div className="flex items-start justify-between border-b border-white/[0.05] p-6 pb-5 relative">
+          <div className="flex items-start gap-3">
+            <div className="h-9 w-9 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 rounded-xl flex items-center justify-center border border-indigo-500/15 shrink-0 mt-0.5">
+              <CheckSquare className="h-4 w-4 text-indigo-400" />
+            </div>
+            <div>
+              <h3 className="text-sm font-bold text-zinc-100 leading-relaxed">{task.title}</h3>
+              <div className="flex items-center gap-2 mt-1.5">
+                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[9px] font-bold uppercase tracking-wider ${priorityBadge}`}>
+                  {task.priority}
+                </span>
+                <span className="text-[10px] text-zinc-600 font-mono">#{task.id.slice(5, 10).toUpperCase()}</span>
+              </div>
+            </div>
+          </div>
           <button 
             onClick={onClose}
-            className="h-7 w-7 flex items-center justify-center bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-full text-zinc-500 dark:text-zinc-400 transition-all cursor-pointer"
+            className="h-8 w-8 flex items-center justify-center bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] hover:bg-white/[0.06] rounded-xl text-zinc-500 hover:text-zinc-200 transition-all cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Middle contents */}
-        <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-1">
+        {/* Content */}
+        <div className="space-y-5 max-h-[55vh] overflow-y-auto p-6">
           {/* Description */}
           <div className="space-y-2">
-            <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-405 uppercase tracking-widest font-mono block">
+            <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-1.5">
+              <Tag className="h-3 w-3" />
               Description
-            </span>
-            <p className="text-xs text-zinc-800 dark:text-zinc-100 leading-relaxed font-sans bg-zinc-50 dark:bg-zinc-955 p-3 rounded-xl border border-zinc-150 dark:border-zinc-850">
-              {task.description || 'No further specifications provided.'}
-            </p>
+            </label>
+            <div className="text-[13px] text-zinc-300 leading-relaxed font-sans bg-white/[0.02] p-4 rounded-xl border border-white/[0.04]">
+              {task.description || 'No description provided.'}
+            </div>
           </div>
 
-          {/* Status and Assignee side by side */}
+          {/* Status and Assignee */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-405 uppercase tracking-widest font-mono block">
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                <Clock className="h-3 w-3" />
                 Status
-              </span>
+              </label>
               <select
                 value={task.status}
                 onChange={handleStatusChange}
-                className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-550 text-xs text-zinc-800 dark:text-zinc-100 rounded-xl p-3 focus:outline-none transition-colors"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-indigo-500/40 text-sm text-zinc-200 rounded-xl p-3 focus:outline-none transition-all cursor-pointer input-premium appearance-none"
               >
                 <option value="TODO">To Do</option>
                 <option value="DOING">In Progress</option>
@@ -103,67 +122,103 @@ export default function TaskModal({ task, onClose, onUpdateTask, onDeleteTask, u
               </select>
             </div>
 
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-bold text-zinc-500 dark:text-zinc-405 uppercase tracking-widest font-mono block">
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                <UserIcon className="h-3 w-3" />
                 Assignee
-              </span>
+              </label>
               <div className="relative">
                 <select
                   value={task.assignee ? task.assignee.id : ''}
                   onChange={handleAssigneeChange}
-                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 focus:border-indigo-550 text-xs text-zinc-800 dark:text-zinc-100 rounded-xl p-3 pl-10 focus:outline-none transition-colors appearance-none"
+                  className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-indigo-500/40 text-sm text-zinc-200 rounded-xl p-3 pl-10 focus:outline-none transition-all appearance-none cursor-pointer input-premium"
                 >
                   <option value="">Unassigned</option>
                   {candidateAssignees.map(u => (
                     <option key={u.id} value={u.id}>{u.name}</option>
                   ))}
                 </select>
-                {task.assignee && (
+                {task.assignee ? (
                   <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
                     <img 
                        src={task.assignee.avatarUrl} 
                        referrerPolicy="no-referrer"
                        alt="" 
-                       className="h-5 w-5 rounded-full object-cover border border-indigo-550/20"
+                       className="h-5 w-5 rounded-md object-cover border border-indigo-500/20"
                     />
+                  </div>
+                ) : (
+                  <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                    <div className="h-5 w-5 rounded-md bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
+                      <UserIcon className="h-3 w-3 text-zinc-600" />
+                    </div>
                   </div>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Subtasks listing exactly matching Image 2 */}
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest font-mono text-zinc-500 dark:text-zinc-405">
-              <span>Subtasks ({completedSubs} of {totalSubs})</span>
-              <span className="text-indigo-650 dark:text-indigo-400 font-mono">{percentage}%</span>
+          {/* Subtasks */}
+          <div className="space-y-3 pt-1">
+            <div className="flex items-center justify-between">
+              <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3" />
+                Subtasks ({completedSubs} of {totalSubs})
+              </label>
+              <span className={`text-[11px] font-bold font-mono ${
+                percentage === 100 ? 'text-emerald-400' : percentage > 50 ? 'text-indigo-400' : 'text-zinc-500'
+              }`}>
+                {percentage}%
+              </span>
             </div>
 
             {totalSubs > 0 && (
-              <div className="w-full bg-zinc-100 dark:bg-zinc-950 h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-white/[0.04] h-2 rounded-full overflow-hidden">
                 <div 
                   style={{ width: `${percentage}%` }}
-                  className="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300"
+                  className={`h-full rounded-full transition-all duration-500 progress-bar-animated ${
+                    percentage === 100 
+                      ? 'bg-gradient-to-r from-emerald-500 to-teal-400' 
+                      : 'bg-gradient-to-r from-indigo-500 to-violet-500'
+                  }`}
                 />
               </div>
             )}
 
             <div className="space-y-2">
               {totalSubs === 0 ? (
-                <p className="text-[10px] text-zinc-400 dark:text-zinc-505 italic">No checklist items formulated.</p>
+                <div className="text-center py-6 bg-white/[0.01] rounded-xl border border-dashed border-white/[0.05]">
+                  <CheckSquare className="h-6 w-6 text-zinc-800 mx-auto mb-2" />
+                  <p className="text-[11px] text-zinc-700">No subtasks yet</p>
+                </div>
               ) : (
                 task.subtasks.map((st) => (
                   <label
                     key={st.id}
-                    className="flex items-center gap-3 bg-zinc-50/60 dark:bg-zinc-950/20 border border-zinc-150 dark:border-zinc-850 hover:border-zinc-300 dark:hover:border-zinc-700 px-4.5 py-3 rounded-xl cursor-pointer transition-colors select-none text-left"
+                    className={`flex items-center gap-3.5 px-4 py-3.5 rounded-xl cursor-pointer transition-all select-none text-left group border ${
+                      st.isCompleted 
+                        ? 'bg-emerald-500/[0.03] border-emerald-500/10 hover:bg-emerald-500/[0.06]' 
+                        : 'bg-white/[0.02] border-white/[0.04] hover:bg-white/[0.04] hover:border-white/[0.08]'
+                    }`}
                   >
+                    <div className={`h-5 w-5 rounded-lg flex items-center justify-center shrink-0 border transition-all ${
+                      st.isCompleted 
+                        ? 'bg-gradient-to-br from-emerald-500 to-teal-500 border-emerald-500/30 shadow-sm shadow-emerald-500/20' 
+                        : 'bg-white/[0.03] border-white/[0.08] group-hover:border-indigo-500/30'
+                    }`}>
+                      {st.isCompleted && <Check className="h-3 w-3 text-white" />}
+                    </div>
                     <input
                       type="checkbox"
                       checked={st.isCompleted}
                       onChange={() => handleToggleSubtask(st.id)}
-                      className="rounded border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-indigo-600 focus:ring-0 cursor-pointer h-4 w-4"
+                      className="hidden"
                     />
-                    <span className={`text-xs font-sans ${st.isCompleted ? 'text-zinc-400 dark:text-zinc-500 line-through' : 'text-zinc-800 dark:text-zinc-200'}`}>
+                    <span className={`text-[13px] font-sans transition-colors ${
+                      st.isCompleted 
+                        ? 'text-zinc-600 line-through' 
+                        : 'text-zinc-300 group-hover:text-zinc-100'
+                    }`}>
                       {st.title}
                     </span>
                   </label>
@@ -173,21 +228,21 @@ export default function TaskModal({ task, onClose, onUpdateTask, onDeleteTask, u
           </div>
         </div>
 
-        {/* Footer actions matching Image 2 */}
-        <div className="border-t border-zinc-100 dark:border-zinc-805 pt-4 mt-6 flex justify-between gap-4">
+        {/* Footer */}
+        <div className="border-t border-white/[0.05] p-6 pt-5 flex justify-between items-center gap-4">
           <button
             onClick={() => onDeleteTask(task.id)}
-            className="flex items-center gap-1.5 px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 border border-rose-500/20 rounded-xl text-xs font-bold transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-rose-500/[0.06] hover:bg-rose-500/[0.12] text-rose-400 border border-rose-500/10 hover:border-rose-500/20 rounded-xl text-xs font-semibold transition-all cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" />
-            Delete Task
+            Delete
           </button>
 
           <button
             onClick={onClose}
-            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all cursor-pointer"
+            className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white rounded-xl text-xs font-bold transition-all cursor-pointer shadow-lg shadow-indigo-600/15 btn-glow"
           >
-            Save & Sync Close
+            Save & Close
           </button>
         </div>
       </div>

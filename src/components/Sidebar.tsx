@@ -15,7 +15,9 @@ import {
   FolderLock,
   ChevronRight,
   LogOut,
-  UserCheck
+  UserCheck,
+  Bolt,
+  Compass
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -44,56 +46,54 @@ export default function Sidebar({
   user
 }: SidebarProps) {
   return (
-    <aside className="w-64 bg-zinc-950 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col h-full overflow-y-auto shrink-0 select-none">
-      {/* Workspace Branding: Styled to replicate Vantage.io from Design Theme */}
-      <div className="p-6 border-b border-zinc-200 dark:border-zinc-800">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="h-8 w-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm shadow-indigo-600/20">
-            T
+    <aside className="w-[272px] bg-[#0a0a14]/95 backdrop-blur-xl border-r border-white/[0.04] flex flex-col h-full overflow-y-auto shrink-0 select-none">
+      {/* Workspace Branding */}
+      <div className="p-6 border-b border-white/[0.04]">
+        <div className="flex items-center gap-3">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+            <Bolt className="h-4.5 w-4.5" />
           </div>
           <div>
-            <h2 className="text-sm font-bold tracking-tight text-zinc-800 dark:text-zinc-100 uppercase">Task Velocity</h2>
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">TaskVelocity Engine</p>
+            <h2 className="text-sm font-bold tracking-tight text-zinc-100">Task Velocity</h2>
+            <p className="text-[10px] text-zinc-600 font-medium">Workflow Engine v2.0</p>
           </div>
         </div>
-
-
       </div>
 
-      {/* Main Boards Navigation */}
-      <div className="flex-1 py-5 px-4 space-y-5">
+      {/* Main Navigation */}
+      <div className="flex-1 py-5 px-3.5 space-y-6">
         <div>
-          <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-3 px-2">
-            Views
+          <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest block mb-2.5 px-2.5">
+            Navigation
           </span>
           <div className="space-y-1">
             <button
               onClick={() => onNavigate('dashboard')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all ${
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-all duration-200 ${
                 currentScreen === 'dashboard'
-                  ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-medium'
-                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/40'
+                  ? 'bg-gradient-to-r from-indigo-500/15 to-violet-500/10 text-indigo-300 border border-indigo-500/15 font-semibold sidebar-active'
+                  : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.03]'
               }`}
             >
               <span className="flex items-center gap-2.5">
                 <Layers className="h-3.5 w-3.5" />
                 All Boards
               </span>
-              <ChevronRight className="h-3 w-3 opacity-60" />
+              <ChevronRight className="h-3 w-3 opacity-40" />
             </button>
           </div>
         </div>
 
         <div>
-          <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest block mb-3 px-2">
+          <span className="text-[10px] font-bold text-zinc-600 uppercase tracking-widest block mb-2.5 px-2.5">
             Workspace Boards
           </span>
-          <div className="space-y-1 max-h-48 overflow-y-auto">
+          <div className="space-y-1 max-h-52 overflow-y-auto pr-0.5">
             {boards.map((board) => {
-              let icon = <Layout className="h-3.5 w-3.5 opacity-70" />;
-              if (board.status === 'Urgent') icon = <Flame className="h-3.5 w-3.5 text-rose-500 opacity-90" />;
+              let icon = <Layout className="h-3.5 w-3.5 opacity-60" />;
+              if (board.status === 'Urgent') icon = <Flame className="h-3.5 w-3.5 text-rose-400" />;
               if (board.status === 'Archived') icon = <FolderLock className="h-3.5 w-3.5 text-zinc-500" />;
-              if (board.status === 'Planning') icon = <Briefcase className="h-3.5 w-3.5 text-amber-500 opacity-80" />;
+              if (board.status === 'Planning') icon = <Briefcase className="h-3.5 w-3.5 text-amber-400" />;
 
               const isBoardActive = currentScreen === 'kanban' && activeBoardId === board.id;
 
@@ -104,16 +104,19 @@ export default function Sidebar({
                     onSelectBoard(board.id);
                     onNavigate('kanban');
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs text-left transition-all group ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs text-left transition-all duration-200 group ${
                     isBoardActive
-                      ? 'bg-indigo-600 text-white font-semibold shadow-sm'
-                      : 'text-zinc-650 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/30'
+                      ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold shadow-lg shadow-indigo-500/15'
+                      : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/[0.03]'
                   }`}
                 >
-                  <span className={`${isBoardActive ? 'text-white' : 'text-zinc-400 dark:text-zinc-500 group-hover:text-indigo-500 transition-colors'}`}>
+                  <span className={`${isBoardActive ? 'text-white/80' : 'group-hover:text-indigo-400 transition-colors'}`}>
                     {icon}
                   </span>
                   <span className="truncate flex-1">{board.name}</span>
+                  {isBoardActive && (
+                    <div className="h-1.5 w-1.5 rounded-full bg-white/60 dot-pulse" />
+                  )}
                 </button>
               );
             })}
@@ -121,7 +124,7 @@ export default function Sidebar({
 
           <button
             onClick={onCreateBoardClick}
-            className="w-full mt-3 flex items-center justify-center gap-1.5 px-3 py-2 bg-transparent hover:bg-indigo-500/5 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 border-dashed rounded-xl font-medium text-xs transition-colors cursor-pointer"
+            className="w-full mt-3 flex items-center justify-center gap-1.5 px-3 py-2.5 bg-transparent hover:bg-indigo-500/[0.06] text-indigo-400 border border-indigo-500/15 border-dashed hover:border-indigo-500/30 rounded-xl font-medium text-xs transition-all cursor-pointer"
           >
             <Plus className="h-3 w-3" />
             Create New Board
@@ -129,54 +132,54 @@ export default function Sidebar({
         </div>
       </div>
 
-      {/* User Session and Global Controls */}
-      <div className="p-4 border-t border-zinc-200 dark:border-zinc-800 space-y-3.5">
+      {/* User Session */}
+      <div className="p-3.5 border-t border-white/[0.04] space-y-3">
         {user ? (
-          <div className="bg-zinc-100 dark:bg-zinc-900/50 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800/50 space-y-2">
+          <div className="bg-white/[0.02] p-3.5 rounded-xl border border-white/[0.04] space-y-2.5">
             <div className="flex items-center gap-2.5">
               <img
                 src={user.avatarUrl}
                 referrerPolicy="no-referrer"
                 alt={user.name}
-                className="h-7 w-7 rounded-full border border-indigo-500/20 object-cover"
+                className="h-8 w-8 rounded-lg border border-indigo-500/20 object-cover"
               />
               <div className="truncate flex-1">
-                <p className="text-xs font-semibold text-zinc-800 dark:text-zinc-200 truncate">{user.name}</p>
-                <p className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate">{user.role}</p>
+                <p className="text-xs font-semibold text-zinc-200 truncate">{user.name}</p>
+                <p className="text-[10px] text-zinc-600 truncate">{user.role}</p>
               </div>
             </div>
             <button
               onClick={onLogoutClick}
-              className="w-full flex items-center justify-center gap-1 py-1.5 bg-rose-550/10 hover:bg-rose-500/10 text-rose-500 rounded-lg text-[10px] font-semibold transition-all"
+              className="w-full flex items-center justify-center gap-1.5 py-2 bg-rose-500/[0.06] hover:bg-rose-500/[0.12] text-rose-400 border border-rose-500/10 hover:border-rose-500/20 rounded-lg text-[10px] font-semibold transition-all cursor-pointer"
             >
               <LogOut className="h-2.5 w-2.5" />
-              Sign Out Session
+              Sign Out
             </button>
           </div>
         ) : (
           <button
             onClick={onAuthScreenClick}
-            className="w-full flex items-center justify-center gap-1.5 py-2 bg-indigo-600/10 hover:bg-indigo-600/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 rounded-xl font-semibold text-xs transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-1.5 py-2.5 bg-gradient-to-r from-indigo-600/15 to-violet-600/10 hover:from-indigo-600/20 hover:to-violet-600/15 text-indigo-300 border border-indigo-500/15 rounded-xl font-semibold text-xs transition-all cursor-pointer"
           >
             <UserCheck className="h-3 w-3" />
-            Profile Integration
+            Sign In
           </button>
         )}
 
         <div className="space-y-0.5">
           <button
             onClick={onSettingsClick}
-            className="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/30 text-left transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-zinc-600 hover:text-zinc-300 hover:bg-white/[0.03] text-left transition-all"
           >
             <Settings className="h-3.5 w-3.5" />
-            Configuration Panel
+            Settings
           </button>
           <button
             onClick={() => onNavigate('landing')}
-            className="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-lg text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/30 text-left transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-zinc-600 hover:text-zinc-300 hover:bg-white/[0.03] text-left transition-all"
           >
-            <HelpCircle className="h-3.5 w-3.5" />
-            Launch Gateway
+            <Compass className="h-3.5 w-3.5" />
+            Home
           </button>
         </div>
       </div>

@@ -629,9 +629,9 @@ async function startServer() {
     });
   }
 
-  // Bind to 0.0.0.0 & Port 3000 strictly
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Server fully responsive and running at http://0.0.0.0:${PORT}`);
+  // Bind to localhost & Port 3000
+  app.listen(PORT, 'localhost', () => {
+    console.log(`Server fully responsive and running at http://localhost:${PORT}`);
   });
 }
 

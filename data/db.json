@@ -122,89 +122,6 @@
       "createdAt": "2026-06-16T07:21:58.843Z"
     },
     {
-      "id": "task_5",
-      "boardId": "board_roadmap",
-      "title": "API Integration for Dashboard",
-      "description": "Connect internal REST endpoints to our statistics dashboards for seamless, fast local delivery.",
-      "status": "DOING",
-      "priority": "MEDIUM",
-      "assignee": {
-        "id": "user_marcus",
-        "name": "Marcus Brody",
-        "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-        "role": "Backend Architect"
-      },
-      "subtasks": [
-        {
-          "id": "sub_51",
-          "title": "Build express endpoints",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_52",
-          "title": "Design SQLite tables/DB structure",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_53",
-          "title": "Setup token based routes validation",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_54",
-          "title": "Verify fast local state caching",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_55",
-          "title": "Map dashboard cards state",
-          "isCompleted": false
-        },
-        {
-          "id": "sub_56",
-          "title": "Add dynamic barchart endpoint",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_57",
-          "title": "Simulate push notification triggers",
-          "isCompleted": false
-        },
-        {
-          "id": "sub_58",
-          "title": "Write automated test suites",
-          "isCompleted": false
-        }
-      ],
-      "createdAt": "2026-06-16T07:21:58.844Z"
-    },
-    {
-      "id": "task_6",
-      "boardId": "board_roadmap",
-      "title": "Initial server setup",
-      "description": "Deploy clean Docker builds and establish reliable, scalable container infrastructure.",
-      "status": "DONE",
-      "priority": "MEDIUM",
-      "subtasks": [
-        {
-          "id": "sub_61",
-          "title": "Configure server port",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_62",
-          "title": "Deploy to Cloud Run",
-          "isCompleted": true
-        },
-        {
-          "id": "sub_63",
-          "title": "Setup continuous delivery line",
-          "isCompleted": true
-        }
-      ],
-      "createdAt": "2026-06-16T07:21:58.844Z"
-    },
-    {
       "id": "task_mqgcs1cn",
       "boardId": "board_mqgcr0gm",
       "title": "creating file for auth",
@@ -234,6 +151,22 @@
     }
   ],
   "activityLog": [
+    {
+      "id": "act_mrj0no7h",
+      "boardId": "board_roadmap",
+      "userId": "system",
+      "userName": "TaskVelocity System",
+      "action": "Deleted Task \"API Integration for Dashboard\"",
+      "timestamp": "2026-07-13T09:24:54.989Z"
+    },
+    {
+      "id": "act_mrj0hgdb",
+      "boardId": "board_roadmap",
+      "userId": "system",
+      "userName": "TaskVelocity System",
+      "action": "Deleted Task \"Initial server setup\"",
+      "timestamp": "2026-07-13T09:20:04.895Z"
+    },
     {
       "id": "act_mqgct4r4",
       "boardId": "board_mqgcr0gm",
@@ -292,6 +225,22 @@
     }
   ],
   "notifications": [
+    {
+      "id": "not_mrj0no7j",
+      "title": "Task Decommissioned",
+      "message": "\"API Integration for Dashboard\" was removed successfully.",
+      "type": "warning",
+      "timestamp": "2026-07-13T09:24:54.991Z",
+      "read": false
+    },
+    {
+      "id": "not_mrj0hgdb",
+      "title": "Task Decommissioned",
+      "message": "\"Initial server setup\" was removed successfully.",
+      "type": "warning",
+      "timestamp": "2026-07-13T09:20:04.895Z",
+      "read": false
+    },
     {
       "id": "not_mqgct4r4",
       "title": "Task Status Shift",

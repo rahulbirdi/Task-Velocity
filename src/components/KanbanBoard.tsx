@@ -13,7 +13,9 @@ import {
   ArrowRight,
   Sparkles,
   ClipboardList,
-  AlertTriangle
+  AlertTriangle,
+  GripVertical,
+  Zap
 } from 'lucide-react';
 
 interface KanbanBoardProps {
@@ -23,14 +25,14 @@ interface KanbanBoardProps {
 }
 
 export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBoardProps) {
-  const columns: { status: TaskStatus; label: string; color: string }[] = [
-    { status: 'TODO', label: 'TODO', color: 'bg-indigo-400' },
-    { status: 'DOING', label: 'DOING', color: 'bg-primary' },
-    { status: 'DONE', label: 'DONE', color: 'bg-emerald-400' }
+  const columns: { status: TaskStatus; label: string; gradient: string; dotColor: string; bgGlow: string }[] = [
+    { status: 'TODO', label: 'TO DO', gradient: 'from-indigo-500 to-blue-500', dotColor: 'bg-indigo-400', bgGlow: 'bg-indigo-500/[0.03]' },
+    { status: 'DOING', label: 'IN PROGRESS', gradient: 'from-violet-500 to-purple-500', dotColor: 'bg-violet-400', bgGlow: 'bg-violet-500/[0.03]' },
+    { status: 'DONE', label: 'COMPLETED', gradient: 'from-emerald-500 to-teal-500', dotColor: 'bg-emerald-400', bgGlow: 'bg-emerald-500/[0.03]' }
   ];
 
   const getSubtasksRatio = (task: Task) => {
-    if (!task.subtasks || task.subtasks.length === 0) return { text: '0 subtasks', ratio: 0 };
+    if (!task.subtasks || task.subtasks.length === 0) return { text: '0 subtasks', ratio: 0, completed: 0, total: 0 };
     const completed = task.subtasks.filter(s => s.isCompleted).length;
     return {
       completed,
@@ -41,32 +43,40 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
   };
 
   return (
-    <div className="flex-1 flex flex-col min-h-[calc(100vh-4rem)] bg-zinc-50 dark:bg-zinc-950 select-none">
-      <div className="flex-1 flex gap-6 overflow-x-auto p-6">
+    <div className="flex-1 flex flex-col min-h-[calc(100vh-4rem)] bg-[#08080f] select-none">
+      {/* Ambient glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-1/3 w-[500px] h-[300px] bg-indigo-600/[0.02] blur-[100px] rounded-full" />
+      </div>
+
+      <div className="flex-1 flex gap-5 overflow-x-auto p-6 relative z-10">
       {columns.map((col) => {
         const columnTasks = tasks.filter(t => t.status === col.status);
 
         return (
           <div 
             key={col.status} 
-            className="flex-1 min-w-[280px] max-w-[360px] flex flex-col h-full shrink-0"
+            className="flex-1 min-w-[290px] max-w-[380px] flex flex-col h-full shrink-0"
           >
-            {/* Column Header matching Image 1 */}
+            {/* Column Header */}
             <div className="flex items-center justify-between mb-4 px-1">
               <div className="flex items-center gap-2.5">
-                <div className={`h-2.5 w-2.5 rounded-full ${col.color === 'bg-primary' ? 'bg-indigo-600' : col.color}`}></div>
-                <h3 className="text-xs font-bold text-zinc-800 dark:text-zinc-200 uppercase tracking-widest font-mono">
-                  {col.label} ({columnTasks.length})
+                <div className={`h-2 w-2 rounded-full ${col.dotColor} dot-pulse`} />
+                <h3 className="text-[11px] font-bold text-zinc-300 uppercase tracking-[0.15em] font-mono">
+                  {col.label}
                 </h3>
+                <span className="text-[10px] text-zinc-600 font-mono bg-white/[0.03] px-1.5 py-0.5 rounded-md border border-white/[0.04]">
+                  {columnTasks.length}
+                </span>
               </div>
-              <button className="text-zinc-400 dark:text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 cursor-pointer p-1">
+              <button className="text-zinc-600 hover:text-zinc-300 cursor-pointer p-1 rounded-lg hover:bg-white/[0.04] transition-all">
                 <MoreHorizontal className="h-4 w-4" />
               </button>
             </div>
 
-            {/* Column list of tasks */}
+            {/* Column drop zone */}
             <div 
-              className="flex-1 space-y-4 overflow-y-auto pb-12 pr-1 min-h-[300px]"
+              className={`flex-1 space-y-3 overflow-y-auto pb-12 pr-1 min-h-[300px] rounded-xl ${col.bgGlow} p-2 transition-colors`}
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
                 e.preventDefault();
@@ -75,20 +85,28 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
               }}
             >
               {columnTasks.length === 0 ? (
-                <div className="h-28 rounded-2xl border-2 border-zinc-200 dark:border-zinc-850/60 border-dashed flex flex-col items-center justify-center text-center p-4 bg-transparent">
-                  <ClipboardList className="h-5 w-5 text-zinc-400 dark:text-zinc-650 mb-2" />
-                  <p className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono">No tasks assigned here</p>
+                <div className="h-32 rounded-2xl border border-dashed border-white/[0.05] flex flex-col items-center justify-center text-center p-4 bg-white/[0.01]">
+                  <ClipboardList className="h-5 w-5 text-zinc-800 mb-2" />
+                  <p className="text-[10px] text-zinc-700 font-mono">Drop tasks here</p>
                 </div>
               ) : (
                 columnTasks.map((task) => {
                   const subStats = getSubtasksRatio(task);
                   const isDone = task.status === 'DONE';
 
-                  // Priority pill styles
-                  let priorityColor = 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 border-zinc-200 dark:border-zinc-700';
-                  if (task.priority === 'HIGH') priorityColor = 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-550/20';
-                  else if (task.priority === 'MEDIUM') priorityColor = 'bg-indigo-500/10 text-indigo-650 dark:text-indigo-400 border-indigo-505/25';
-                  else if (task.priority === 'LOW') priorityColor = 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-555/20';
+                  // Priority styles
+                  let priorityStyle = 'bg-zinc-800/50 text-zinc-500 border-zinc-700/50';
+                  let priorityDot = 'bg-zinc-500';
+                  if (task.priority === 'HIGH') {
+                    priorityStyle = 'bg-rose-500/10 text-rose-400 border-rose-500/15';
+                    priorityDot = 'bg-rose-400';
+                  } else if (task.priority === 'MEDIUM') {
+                    priorityStyle = 'bg-indigo-500/10 text-indigo-400 border-indigo-500/15';
+                    priorityDot = 'bg-indigo-400';
+                  } else if (task.priority === 'LOW') {
+                    priorityStyle = 'bg-emerald-500/10 text-emerald-400 border-emerald-500/15';
+                    priorityDot = 'bg-emerald-400';
+                  }
 
                   return (
                     <div
@@ -98,24 +116,24 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                         e.dataTransfer.setData('text/plain', task.id);
                         e.dataTransfer.effectAllowed = 'move';
                       }}
-                      className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/40 rounded-2xl p-5 shadow-sm hover:shadow-indigo-500/5 transition-all duration-300 relative cursor-grab active:cursor-grabbing group min-h-[140px] flex flex-col justify-between"
+                      className="bg-[#0e0e1a] hover:bg-[#111122] border border-white/[0.04] hover:border-indigo-500/20 rounded-2xl p-5 shadow-lg shadow-black/20 hover:shadow-indigo-500/[0.05] transition-all duration-300 relative cursor-grab active:cursor-grabbing group min-h-[140px] flex flex-col justify-between card-shine"
                     >
-                      {/* Top stats and visual indicators */}
-                      <div className="space-y-3">
+                      {/* Top: Priority & Actions */}
+                      <div className="space-y-3.5">
                         <div className="flex items-start justify-between gap-2.5">
-                          {/* Priority Pill */}
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               onTaskClick(task);
                             }}
-                            className={`px-2 py-0.5 rounded-md border text-[9px] font-bold uppercase tracking-wider ${priorityColor}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[9px] font-bold uppercase tracking-wider ${priorityStyle} transition-colors cursor-pointer`}
                           >
+                            <div className={`h-1.5 w-1.5 rounded-full ${priorityDot}`} />
                             {task.priority || 'MEDIUM'}
                           </button>
 
-                          {/* Quick navigation arrows (highly satisfying for mobile/responsive workflow touch states) */}
-                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {/* Move arrows */}
+                          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                             {col.status !== 'TODO' && (
                               <button
                                 onClick={(e) => {
@@ -123,8 +141,8 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                                   const prev = col.status === 'DONE' ? 'DOING' : 'TODO';
                                   onMoveTask(task.id, prev);
                                 }}
-                                title="Move Column Left"
-                                className="h-5 w-5 bg-zinc-50 dark:bg-zinc-950 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded flex items-center justify-center transition-colors border border-zinc-200 dark:border-zinc-800 cursor-pointer"
+                                title="Move Left"
+                                className="h-6 w-6 bg-white/[0.03] text-zinc-500 hover:text-white hover:bg-white/[0.08] rounded-lg flex items-center justify-center transition-all border border-white/[0.05] cursor-pointer"
                               >
                                 <ArrowLeft className="h-3 w-3" />
                               </button>
@@ -136,8 +154,8 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                                   const next = col.status === 'TODO' ? 'DOING' : 'DONE';
                                   onMoveTask(task.id, next);
                                 }}
-                                title="Move Column Right"
-                                className="h-5 w-5 bg-zinc-50 dark:bg-zinc-950 text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded flex items-center justify-center transition-colors border border-zinc-200 dark:border-zinc-800 cursor-pointer"
+                                title="Move Right"
+                                className="h-6 w-6 bg-white/[0.03] text-zinc-500 hover:text-white hover:bg-white/[0.08] rounded-lg flex items-center justify-center transition-all border border-white/[0.05] cursor-pointer"
                               >
                                 <ArrowRight className="h-3 w-3" />
                               </button>
@@ -148,20 +166,20 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                         {/* Task Title */}
                         <h4 
                           onClick={() => onTaskClick(task)}
-                          className="text-xs font-semibold leading-relaxed text-zinc-800 dark:text-zinc-150 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                          className="text-[13px] font-semibold leading-relaxed text-zinc-200 hover:text-white transition-colors cursor-pointer"
                         >
                           {task.title}
                         </h4>
                       </div>
 
-                      {/* Middle layout: Progress bars or check indications */}
+                      {/* Progress */}
                       <div className="mt-4 space-y-2">
                         {isDone ? (
                           <div 
                             onClick={() => onTaskClick(task)}
-                            className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 font-mono cursor-pointer"
+                            className="flex items-center gap-2 text-[10px] font-semibold text-emerald-400 font-mono cursor-pointer"
                           >
-                            <div className="h-4.5 w-4.5 bg-emerald-500/10 rounded-full flex items-center justify-center border border-emerald-500/25">
+                            <div className="h-5 w-5 bg-emerald-500/10 rounded-lg flex items-center justify-center border border-emerald-500/20">
                               <Check className="h-3 w-3" />
                             </div>
                             <span>{subStats.text}</span>
@@ -169,16 +187,20 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                         ) : (
                           <div 
                             onClick={() => onTaskClick(task)}
-                            className="space-y-1.5 cursor-pointer"
+                            className="space-y-2 cursor-pointer"
                           >
-                            <span className="text-[10px] text-zinc-400 dark:text-zinc-500 font-mono block">
+                            <span className="text-[10px] text-zinc-500 font-mono block">
                               {subStats.text}
                             </span>
-                            {subStats.total > 0 && col.status === 'DOING' && (
-                              <div className="w-full bg-zinc-100 dark:bg-zinc-950 h-1.5 rounded-full overflow-hidden">
+                            {subStats.total > 0 && (
+                              <div className="w-full bg-white/[0.04] h-1.5 rounded-full overflow-hidden">
                                 <div 
                                   style={{ width: `${subStats.ratio * 100}%` }}
-                                  className="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300"
+                                  className={`h-full rounded-full transition-all duration-500 progress-bar-animated ${
+                                    col.status === 'DOING' 
+                                      ? 'bg-gradient-to-r from-violet-500 to-indigo-500' 
+                                      : 'bg-gradient-to-r from-indigo-500 to-blue-500'
+                                  }`}
                                 />
                               </div>
                             )}
@@ -186,31 +208,31 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
                         )}
                       </div>
 
-                      {/* Footer: Assignee picture representation */}
-                      <div className="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/50 flex items-center justify-between gap-2.5">
-                        <span className="text-[9px] text-zinc-400 dark:text-zinc-500 font-mono">
-                          ID: {task.id.slice(5, 10).toUpperCase()}
+                      {/* Footer */}
+                      <div className="mt-4 pt-3.5 border-t border-white/[0.04] flex items-center justify-between gap-2.5">
+                        <span className="text-[9px] text-zinc-700 font-mono">
+                          #{task.id.slice(5, 10).toUpperCase()}
                         </span>
                         {task.assignee ? (
                           <div 
                             onClick={() => onTaskClick(task)}
                             title={`${task.assignee.name} (${task.assignee.role})`}
-                            className="flex items-center gap-1.5 bg-zinc-50 dark:bg-zinc-950/50 px-2 py-0.5 rounded-lg border border-zinc-200 dark:border-zinc-800/80 cursor-pointer hover:border-indigo-500/20"
+                            className="flex items-center gap-1.5 bg-white/[0.03] px-2 py-1 rounded-lg border border-white/[0.04] cursor-pointer hover:border-indigo-500/15 transition-colors"
                           >
                             <img
                               src={task.assignee.avatarUrl}
                               referrerPolicy="no-referrer"
                               alt={task.assignee.name}
-                              className="h-4 w-4 rounded-full border border-indigo-500/10 object-cover"
+                              className="h-4 w-4 rounded-md border border-indigo-500/10 object-cover"
                             />
-                            <span className="text-[8.5px] font-semibold text-zinc-500 dark:text-zinc-400 truncate font-sans max-w-[64px]">
+                            <span className="text-[9px] font-medium text-zinc-500 truncate font-sans max-w-[64px]">
                               {task.assignee.name.split(' ')[0]}
                             </span>
                           </div>
                         ) : (
                           <span 
                             onClick={() => onTaskClick(task)}
-                            className="text-[9px] text-zinc-400 dark:text-zinc-500 font-sans cursor-pointer hover:underline"
+                            className="text-[9px] text-zinc-700 font-sans cursor-pointer hover:text-zinc-400 transition-colors"
                           >
                             Unassigned
                           </span>
@@ -225,10 +247,14 @@ export default function KanbanBoard({ tasks, onTaskClick, onMoveTask }: KanbanBo
         );
       })}
       </div>
-      {/* Footer instruction on how to add task */}
-      <div className="py-4 px-6 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex justify-between items-center text-xs text-zinc-500 dark:text-zinc-400 font-sans">
-        <span>To add a new task to this board, click the "+ Add Task" button in the top right header.</span>
-        <span>Drag and drop tasks between columns to update their status.</span>
+
+      {/* Footer instructions */}
+      <div className="py-3.5 px-6 border-t border-white/[0.03] bg-[#0a0a14]/80 backdrop-blur-sm flex justify-between items-center text-[11px] text-zinc-700 font-sans">
+        <span className="flex items-center gap-1.5">
+          <Zap className="h-3 w-3 text-indigo-600" />
+          Click "+ Add Task" to create a new task
+        </span>
+        <span>Drag and drop to reorder</span>
       </div>
     </div>
   );
